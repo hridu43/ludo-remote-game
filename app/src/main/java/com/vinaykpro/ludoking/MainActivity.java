@@ -395,27 +395,27 @@ public class MainActivity extends AppCompatActivity {
             this.pieceStandIcon = pieceStandIcon;
             this.pieceStandIcon.setVisibility(View.VISIBLE);
             float ringDensity = MainActivity.this.getResources().getDisplayMetrics().density;
-            int ringColor;
+            int pieceColor;
             switch (this.colour) {
                 case "red":
-                    ringColor = 0xFFE51C2A;
+                    pieceColor = 0xFFE51C2A;
                     break;
                 case "green":
-                    ringColor = 0xFF08A64A;
+                    pieceColor = 0xFF08A64A;
                     break;
                 case "blue":
-                    ringColor = 0xFF20A9E0;
+                    pieceColor = 0xFF20A9E0;
                     break;
                 default:
-                    ringColor = 0xFFFFD600;
+                    pieceColor = 0xFFFFD600;
                     break;
             }
 
-            // Bright Ludo King-style colored base ring, slightly smaller than before.
+            // One consistent neutral permanent ring for every piece.
             GradientDrawable coloredBaseRing = new GradientDrawable();
             coloredBaseRing.setShape(GradientDrawable.OVAL);
             coloredBaseRing.setColor(android.graphics.Color.TRANSPARENT);
-            coloredBaseRing.setStroke(Math.max(1, Math.round(3f * ringDensity)), ringColor);
+            coloredBaseRing.setStroke(Math.max(1, Math.round(3f * ringDensity)), 0xFFBFC5CC);
             LayerDrawable pieceRing = new LayerDrawable(new Drawable[]{coloredBaseRing});
             int baseInset = Math.round(2f * ringDensity);
             pieceRing.setLayerInset(0, baseInset, baseInset, baseInset, baseInset);
@@ -440,7 +440,7 @@ public class MainActivity extends AppCompatActivity {
                     paint.setStyle(android.graphics.Paint.Style.STROKE);
                     paint.setStrokeWidth(Math.max(2f * ringDensity, bounds.width() * 0.075f));
                     paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-                    paint.setColor(0xFFF2F2F2);
+                    paint.setColor(pieceColor);
                     canvas.drawArc(oval, 25f, 115f, false, paint);
                 }
                 @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
