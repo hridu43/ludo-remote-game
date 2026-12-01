@@ -453,11 +453,25 @@ public class MainActivity extends AppCompatActivity {
                 @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
             };
             this.readyToPick.setImageDrawable(rotatingRing);
-            this.readyToPick.setScaleX(1.08f);
-            this.readyToPick.setScaleY(1.08f);
+            // Rotating colored arc is slightly larger and centered exactly on the permanent ring.
+            ConstraintLayout.LayoutParams activeRingParams =
+                    (ConstraintLayout.LayoutParams) this.readyToPick.getLayoutParams();
+            int activeRingSize = Math.round(30f * ringDensity);
+            activeRingParams.width = activeRingSize;
+            activeRingParams.height = activeRingSize;
+            activeRingParams.topToTop = this.pieceStandIcon.getId();
+            activeRingParams.bottomToBottom = this.pieceStandIcon.getId();
+            activeRingParams.startToStart = this.pieceStandIcon.getId();
+            activeRingParams.endToEnd = this.pieceStandIcon.getId();
+            activeRingParams.topToBottom = ConstraintLayout.LayoutParams.UNSET;
+            activeRingParams.startToEnd = ConstraintLayout.LayoutParams.UNSET;
+            this.readyToPick.setLayoutParams(activeRingParams);
+            this.readyToPick.setScaleX(1f);
+            this.readyToPick.setScaleY(1f);
             this.pieceStandIcon.setTranslationZ(0f);
-            this.readyToPick.setTranslationZ(2f * ringDensity);
+            this.readyToPick.setTranslationZ(1f * ringDensity);
             this.pieceIcon.setTranslationZ(4f * ringDensity);
+            this.pieceIcon.bringToFront();
             this.startPosition = startPosition;
             this.defX = defX;
             this.defY = defY;
