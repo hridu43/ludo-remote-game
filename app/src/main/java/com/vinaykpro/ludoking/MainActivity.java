@@ -398,38 +398,64 @@ public class MainActivity extends AppCompatActivity {
             int ringColor;
             switch (this.colour) {
                 case "red":
-                    ringColor = 0xFFFF9299;
+                    ringColor = 0xFFE51C2A;
                     break;
                 case "green":
-                    ringColor = 0xFF83DDAA;
+                    ringColor = 0xFF08A64A;
                     break;
                 case "blue":
-                    ringColor = 0xFF8ADCF5;
+                    ringColor = 0xFF20A9E0;
                     break;
                 default:
-                    ringColor = 0xFFFFE987;
+                    ringColor = 0xFFFFD600;
                     break;
             }
 
-            // A single soft-colored outline: no dark/black outer border.
+            // Bright Ludo King-style colored base ring, slightly smaller than before.
             GradientDrawable pieceRing = new GradientDrawable();
             pieceRing.setShape(GradientDrawable.OVAL);
             pieceRing.setColor(android.graphics.Color.TRANSPARENT);
-            pieceRing.setStroke(Math.max(1, Math.round(2.2f * ringDensity)), ringColor);
+            pieceRing.setStroke(Math.max(1, Math.round(3f * ringDensity)), ringColor);
+            int baseInset = Math.round(2f * ringDensity);
+            pieceRing.setSize(
+                    Math.max(1, this.pieceStandIcon.getLayoutParams().width - baseInset * 2),
+                    Math.max(1, this.pieceStandIcon.getLayoutParams().height - baseInset * 2));
 
             this.pieceStandIcon.setImageDrawable(pieceRing);
             this.pieceStandIcon.setBackground(null);
             this.pieceStandIcon.setTranslationY(4f * ringDensity);
             this.pieceStandIcon.setTranslationZ(0f);
 
-            // Use the same soft outline for the rotating active-piece ring.
-            GradientDrawable rotatingRing = new GradientDrawable();
-            rotatingRing.setShape(GradientDrawable.OVAL);
-            rotatingRing.setColor(android.graphics.Color.TRANSPARENT);
-            rotatingRing.setStroke(Math.max(1, Math.round(2.2f * ringDensity)), ringColor);
+            // An open arc (not a complete circle) makes the rotating indicator visibly move.
+            final android.graphics.drawable.Drawable rotatingRing =
+                    new android.graphics.drawable.Drawable() {
+                private final android.graphics.Paint paint = new android.graphics.Paint(
+                        android.graphics.Paint.ANTI_ALIAS_FLAG);
+                @Override
+                public void draw(android.graphics.Canvas canvas) {
+                    android.graphics.Rect bounds = getBounds();
+                    float inset = Math.max(2f * ringDensity, bounds.width() * 0.10f);
+                    android.graphics.RectF oval = new android.graphics.RectF(
+                            bounds.left + inset, bounds.top + inset,
+                            bounds.right - inset, bounds.bottom - inset);
+                    paint.setStyle(android.graphics.Paint.Style.STROKE);
+                    paint.setStrokeWidth(Math.max(2f * ringDensity, bounds.width() * 0.075f));
+                    paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                    paint.setColor(0xFFF2F2F2);
+                    canvas.drawArc(oval, 25f, 115f, false, paint);
+                }
+                @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
+                @Override public void setColorFilter(android.graphics.ColorFilter filter) {
+                    paint.setColorFilter(filter);
+                }
+                @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
+            };
             this.readyToPick.setImageDrawable(rotatingRing);
-            this.readyToPick.setTranslationZ(-1f * ringDensity);
-            this.pieceIcon.setTranslationZ(1f * ringDensity);
+            this.readyToPick.setScaleX(1.12f);
+            this.readyToPick.setScaleY(1.12f);
+            this.pieceStandIcon.setTranslationZ(0f);
+            this.readyToPick.setTranslationZ(2f * ringDensity);
+            this.pieceIcon.setTranslationZ(4f * ringDensity);
             this.startPosition = startPosition;
             this.defX = defX;
             this.defY = defY;
@@ -1097,8 +1123,7 @@ public class MainActivity extends AppCompatActivity {
                 wlistname3.setText(name);
                 wlistwinorlose3.setImageDrawable(ResourcesCompat.getDrawable(getResources(),R.drawable.winner1,null));
                 break;
-            case 4:
-                wlistcrown4.setVisibility(View.VISIBLE);
+            case 4:                wlistcrown4.setVisibility(View.VISIBLE);
                 wlistcrown4.setVisibility(View.INVISIBLE);
                 wlistpiece1.setImageDrawable(getPieceDrawableByColor(color));
                 wlistname1.setText(name);
@@ -2197,8 +2222,7 @@ public class MainActivity extends AppCompatActivity {
         // exit layout views
         quitgamelayout.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-            }
+            public void onClick(View view) {            }
         });
         ingameyesbtn.setOnTouchListener(clickEffect);
         ingamenobtn.setOnTouchListener(clickEffect);
