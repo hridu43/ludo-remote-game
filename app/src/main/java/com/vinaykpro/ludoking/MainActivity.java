@@ -442,28 +442,45 @@ public class MainActivity extends AppCompatActivity {
             this.pieceStandIcon.setTranslationY(0f);
             this.pieceStandIcon.setTranslationZ(0f);
 
-            // A nearly complete, thick colored halo (not a tiny loading-spinner arc).
+            // A single soft highlight travels around the permanent colored base ring.
+            // The base remains visible underneath; this is not a rotating loading-spinner.
             final android.graphics.drawable.Drawable rotatingRing =
                     new android.graphics.drawable.Drawable() {
-                private final android.graphics.Paint paint = new android.graphics.Paint(
+                private final android.graphics.Paint glowPaint = new android.graphics.Paint(
+                        android.graphics.Paint.ANTI_ALIAS_FLAG);
+                private final android.graphics.Paint highlightPaint = new android.graphics.Paint(
                         android.graphics.Paint.ANTI_ALIAS_FLAG);
                 @Override
                 public void draw(android.graphics.Canvas canvas) {
                     android.graphics.Rect bounds = getBounds();
-                    float inset = Math.max(2f * ringDensity, bounds.width() * 0.10f);
+                    float inset = Math.max(2f * ringDensity, bounds.width() * 0.12f);
                     android.graphics.RectF oval = new android.graphics.RectF(
                             bounds.left + inset, bounds.top + inset,
                             bounds.right - inset, bounds.bottom - inset);
-                    paint.setStyle(android.graphics.Paint.Style.STROKE);
-                    paint.setStrokeWidth(Math.max(2.8f * ringDensity, bounds.width() * 0.085f));
-                    paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-                    paint.setColor(pieceColor);
-                    paint.setAlpha(235);
-                    canvas.drawArc(oval, 0f, 300f, false, paint);
+
+                    // Faint, wider glow beneath the moving highlight.
+                    glowPaint.setStyle(android.graphics.Paint.Style.STROKE);
+                    glowPaint.setStrokeWidth(Math.max(4f * ringDensity, bounds.width() * 0.12f));
+                    glowPaint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                    glowPaint.setColor(pieceColor);
+                    glowPaint.setAlpha(65);
+                    canvas.drawArc(oval, 0f, 82f, false, glowPaint);
+
+                    // Bright short segment with rounded ends; ImageView rotation moves it smoothly.
+                    highlightPaint.setStyle(android.graphics.Paint.Style.STROKE);
+                    highlightPaint.setStrokeWidth(Math.max(2.8f * ringDensity, bounds.width() * 0.085f));
+                    highlightPaint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                    highlightPaint.setColor(pieceColor);
+                    highlightPaint.setAlpha(255);
+                    canvas.drawArc(oval, 0f, 68f, false, highlightPaint);
                 }
-                @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
+                @Override public void setAlpha(int alpha) {
+                    glowPaint.setAlpha(alpha * 65 / 255);
+                    highlightPaint.setAlpha(alpha);
+                }
                 @Override public void setColorFilter(android.graphics.ColorFilter filter) {
-                    paint.setColorFilter(filter);
+                    glowPaint.setColorFilter(filter);
+                    highlightPaint.setColorFilter(filter);
                 }
                 @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
             };
