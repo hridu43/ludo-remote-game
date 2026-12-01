@@ -820,6 +820,7 @@ public class MainActivity extends AppCompatActivity {
                                         if(colour.equals("red") || colour.equals("yellow")) {
                                             if(isredyellowreadytowin) {
                                                 setRedYellowTeamAsWinners();
+                                                return;
                                             } else { isredyellowreadytowin = true; }
                                         } else {
                                             if(isbluegreenreadytowin) {
@@ -832,6 +833,7 @@ public class MainActivity extends AppCompatActivity {
                                                 showGameOverScreen();
                                                 mainDiceImageView.setVisibility(GONE);
                                                 hintArrow.setVisibility(GONE);
+                                                return;
                                             } else { isbluegreenreadytowin = true; }
                                         }
                                     } else {
@@ -840,9 +842,15 @@ public class MainActivity extends AppCompatActivity {
 
                                     currentPlayerIndex = x;
                                     menuremoveplayersbtn.setVisibility(GONE);
-                                    players.remove(currentPlayerIndex);
-                                    if (currentPlayerIndex == players.size()) {
-                                        currentPlayerIndex=0;
+                                    if(gametype==2) {
+                                        // Keep the finished teammate in turn order; their turn is
+                                        // transferred to the other teammate in switchPlayers().
+                                        players.get(currentPlayerIndex).hasFinished = true;
+                                    } else {
+                                        players.remove(currentPlayerIndex);
+                                        if (currentPlayerIndex == players.size()) {
+                                            currentPlayerIndex=0;
+                                        }
                                     }
                                     //Toast.makeText(MainActivity.this, currentPlayerIndex + "", Toast.LENGTH_SHORT).show();
                                     switchPlayers();
@@ -1775,6 +1783,7 @@ public class MainActivity extends AppCompatActivity {
         int index;
         String name;
         boolean isBot;
+        boolean hasFinished = false;
         TextView playerNameTextView;
 
         int chances = 0;
@@ -2702,7 +2711,23 @@ public class MainActivity extends AppCompatActivity {
     void switchPlayers()
     {
         consecutiveSixes = 0;
-        Player currentPlayer = players.get(currentPlayerIndex);
+        Player turnSlotPlayer = players.get(currentPlayerIndex);
+        Player currentPlayer = turnSlotPlayer;
+        if(gametype==2 && turnSlotPlayer.hasFinished) {
+            String partnerColor = "";
+            switch(turnSlotPlayer.getColor()) {
+                case "red": partnerColor = "yellow"; break;
+                case "yellow": partnerColor = "red"; break;
+                case "blue": partnerColor = "green"; break;
+                case "green": partnerColor = "blue"; break;
+            }
+            for(Player teammate : players) {
+                if(teammate.getColor().equals(partnerColor) && !teammate.hasFinished) {
+                    currentPlayer = teammate;
+                    break;
+                }
+            }
+        }
         currentPlayerPosition = currentPlayer.getPosition();
         currentPlayerColor = currentPlayer.getColor();
         currentPlayerSelectedIndex = currentPlayer.getIndex();
