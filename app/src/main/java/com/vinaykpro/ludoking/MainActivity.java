@@ -411,18 +411,21 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
 
-            // One consistent neutral permanent ring for every piece.
+            // Permanent base ring: same piece hue, softened like the original Ludo King.
+            int permanentRingColor = android.graphics.ColorUtils.blendARGB(
+                    pieceColor, android.graphics.Color.WHITE, 0.52f);
             GradientDrawable coloredBaseRing = new GradientDrawable();
             coloredBaseRing.setShape(GradientDrawable.OVAL);
             coloredBaseRing.setColor(android.graphics.Color.TRANSPARENT);
-            coloredBaseRing.setStroke(Math.max(1, Math.round(3f * ringDensity)), 0xFFBFC5CC);
+            coloredBaseRing.setStroke(Math.max(1, Math.round(2.2f * ringDensity)), permanentRingColor);
             LayerDrawable pieceRing = new LayerDrawable(new Drawable[]{coloredBaseRing});
-            int baseInset = Math.round(2f * ringDensity);
+            int baseInset = Math.round(1f * ringDensity);
             pieceRing.setLayerInset(0, baseInset, baseInset, baseInset, baseInset);
 
             this.pieceStandIcon.setImageDrawable(pieceRing);
             this.pieceStandIcon.setBackground(null);
-            this.pieceStandIcon.setTranslationY(4f * ringDensity);
+            // Keep both circles exactly centered under the token tip; no vertical offset.
+            this.pieceStandIcon.setTranslationY(0f);
             this.pieceStandIcon.setTranslationZ(0f);
 
             // An open arc (not a complete circle) makes the rotating indicator visibly move.
@@ -433,12 +436,12 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void draw(android.graphics.Canvas canvas) {
                     android.graphics.Rect bounds = getBounds();
-                    float inset = Math.max(2f * ringDensity, bounds.width() * 0.10f);
+                    float inset = Math.max(1.5f * ringDensity, bounds.width() * 0.075f);
                     android.graphics.RectF oval = new android.graphics.RectF(
                             bounds.left + inset, bounds.top + inset,
                             bounds.right - inset, bounds.bottom - inset);
                     paint.setStyle(android.graphics.Paint.Style.STROKE);
-                    paint.setStrokeWidth(Math.max(2f * ringDensity, bounds.width() * 0.075f));
+                    paint.setStrokeWidth(Math.max(2f * ringDensity, bounds.width() * 0.065f));
                     paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
                     paint.setColor(pieceColor);
                     canvas.drawArc(oval, 25f, 115f, false, paint);
@@ -450,8 +453,8 @@ public class MainActivity extends AppCompatActivity {
                 @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
             };
             this.readyToPick.setImageDrawable(rotatingRing);
-            this.readyToPick.setScaleX(1.12f);
-            this.readyToPick.setScaleY(1.12f);
+            this.readyToPick.setScaleX(1.08f);
+            this.readyToPick.setScaleY(1.08f);
             this.pieceStandIcon.setTranslationZ(0f);
             this.readyToPick.setTranslationZ(2f * ringDensity);
             this.pieceIcon.setTranslationZ(4f * ringDensity);
