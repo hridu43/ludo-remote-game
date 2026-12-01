@@ -411,22 +411,22 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
 
-            // Ludo King style pawn base: dark brown shadow under the team-colour ring.
-            GradientDrawable shadowRing = new GradientDrawable();
-            shadowRing.setShape(GradientDrawable.OVAL);
-            shadowRing.setColor(android.graphics.Color.TRANSPARENT);
-            shadowRing.setStroke(Math.max(1, Math.round(2.6f * ringDensity)), 0xFF593522);
-
+            // Reference base: team-colour outer ring, dark brown inner rim.
             GradientDrawable teamRing = new GradientDrawable();
             teamRing.setShape(GradientDrawable.OVAL);
             teamRing.setColor(android.graphics.Color.TRANSPARENT);
-            teamRing.setStroke(Math.max(1, Math.round(2.7f * ringDensity)), pieceColor);
+            teamRing.setStroke(Math.max(1, Math.round(3f * ringDensity)), pieceColor);
+
+            GradientDrawable shadowRing = new GradientDrawable();
+            shadowRing.setShape(GradientDrawable.OVAL);
+            shadowRing.setColor(android.graphics.Color.TRANSPARENT);
+            shadowRing.setStroke(Math.max(1, Math.round(2.4f * ringDensity)), 0xFF593522);
 
             LayerDrawable pieceRing = new LayerDrawable(
-                    new Drawable[]{shadowRing, teamRing});
-            pieceRing.setLayerInset(0, 0, 0, 0, 0);
-            int teamInset = Math.round(3f * ringDensity);
-            pieceRing.setLayerInset(1, teamInset, teamInset, teamInset, teamInset);
+                    new Drawable[]{teamRing, shadowRing});
+            pieceRing.setLayerInset(0, 0, 0, 0);
+            int shadowInset = Math.round(3f * ringDensity);
+            pieceRing.setLayerInset(1, shadowInset, shadowInset, shadowInset, shadowInset);
 
             this.pieceStandIcon.setImageDrawable(pieceRing);
             this.pieceStandIcon.setBackground(null);
