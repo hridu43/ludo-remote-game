@@ -1917,6 +1917,11 @@ public class MainActivity extends AppCompatActivity {
 
         gametype = extras.getInt("type"); // 1.classic , 2.teamup , 3.quick , 4.computer
 
+        if (gametype == 2) {
+            RelativeLayout boardLayer = findViewById(R.id.relativeLayout);
+            boardLayer.post(() -> addTeamCornerBadges(boardLayer));
+        }
+
         playername1.setText(player1name);
         playername2.setText(player2name);
         playername3.setText(player3name);
@@ -2698,6 +2703,41 @@ public class MainActivity extends AppCompatActivity {
                 return ResourcesCompat.getDrawable(getResources(),R.drawable.yellowexitbox,null);
         }
         return ResourcesCompat.getDrawable(getResources(),R.drawable.redexitbox,null);
+    }
+
+    private void addTeamCornerBadges(RelativeLayout boardLayer) {
+        if (boardLayer == null || boardLayer.getWidth() <= 0 || boardLayer.getHeight() <= 0) return;
+
+        float density = getResources().getDisplayMetrics().density;
+        int badgeSize = Math.round(23f * density);
+        int[][] badges = {
+                {36, 36, 0xFFFFD600, 'B'}, // red/green corner
+                {64, 36, 0xFF08A64A, 'A'}, // green/blue corner
+                {36, 64, 0xFF20A9E0, 'B'}, // red/blue corner
+                {64, 64, 0xFFE51C2A, 'A'}  // blue/yellow corner
+        };
+
+        for (int[] badge : badges) {
+            TextView marker = new TextView(this);
+            marker.setText(String.valueOf((char) badge[3]));
+            marker.setTextColor(android.graphics.Color.WHITE);
+            marker.setTextSize(11f);
+            marker.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
+            marker.setGravity(Gravity.CENTER);
+
+            GradientDrawable circle = new GradientDrawable();
+            circle.setShape(GradientDrawable.OVAL);
+            circle.setColor(badge[2]);
+            circle.setStroke(Math.max(1, Math.round(1.5f * density)), 0xFFFFFFFF);
+            marker.setBackground(circle);
+            marker.setElevation(8f * density);
+
+            RelativeLayout.LayoutParams params =
+                    new RelativeLayout.LayoutParams(badgeSize, badgeSize);
+            params.leftMargin = Math.round(boardLayer.getWidth() * badge[0] / 100f - badgeSize / 2f);
+            params.topMargin = Math.round(boardLayer.getHeight() * badge[1] / 100f - badgeSize / 2f);
+            boardLayer.addView(marker, params);
+        }
     }
 
     void addPiecesToRmpLayout(String color,String name,int index) {
