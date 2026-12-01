@@ -2710,11 +2710,13 @@ public class MainActivity extends AppCompatActivity {
 
         float density = getResources().getDisplayMetrics().density;
         int badgeSize = Math.round(23f * density);
+        // Match the original Ludo King Team Up markers:
+        // top-left Yellow B, top-right Blue A, bottom-left Green A, bottom-right Red B.
         int[][] badges = {
-                {36, 36, 0xFFFFD600, 'B'}, // red/green corner
-                {64, 36, 0xFF08A64A, 'A'}, // green/blue corner
-                {36, 64, 0xFF20A9E0, 'B'}, // red/blue corner
-                {64, 64, 0xFFE51C2A, 'A'}  // blue/yellow corner
+                {36, 36, 0xFFFFD600, 'B'},
+                {64, 36, 0xFF20A9E0, 'A'},
+                {36, 64, 0xFF08A64A, 'A'},
+                {64, 64, 0xFFE51C2A, 'B'}
         };
 
         for (int[] badge : badges) {
