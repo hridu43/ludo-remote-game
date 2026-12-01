@@ -411,39 +411,29 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
 
-            // Two concentric tinted rings give the pawn base the shaded, layered look.
-            int permanentRingColor = android.graphics.Color.rgb(
-                    Math.round(android.graphics.Color.red(pieceColor)
-                            + (255 - android.graphics.Color.red(pieceColor)) * 0.48f),
-                    Math.round(android.graphics.Color.green(pieceColor)
-                            + (255 - android.graphics.Color.green(pieceColor)) * 0.48f),
-                    Math.round(android.graphics.Color.blue(pieceColor)
-                            + (255 - android.graphics.Color.blue(pieceColor)) * 0.48f));
-            GradientDrawable outerBaseRing = new GradientDrawable();
-            outerBaseRing.setShape(GradientDrawable.OVAL);
-            outerBaseRing.setColor(android.graphics.Color.TRANSPARENT);
-            outerBaseRing.setStroke(Math.max(1, Math.round(2.2f * ringDensity)), permanentRingColor);
+            // Ludo King style pawn base: dark brown shadow under the team-colour ring.
+            GradientDrawable shadowRing = new GradientDrawable();
+            shadowRing.setShape(GradientDrawable.OVAL);
+            shadowRing.setColor(android.graphics.Color.TRANSPARENT);
+            shadowRing.setStroke(Math.max(1, Math.round(2.6f * ringDensity)), 0xFF593522);
 
-            GradientDrawable innerBaseRing = new GradientDrawable();
-            innerBaseRing.setShape(GradientDrawable.OVAL);
-            innerBaseRing.setColor(android.graphics.Color.TRANSPARENT);
-            innerBaseRing.setStroke(Math.max(1, Math.round(1.5f * ringDensity)), pieceColor);
+            GradientDrawable teamRing = new GradientDrawable();
+            teamRing.setShape(GradientDrawable.OVAL);
+            teamRing.setColor(android.graphics.Color.TRANSPARENT);
+            teamRing.setStroke(Math.max(1, Math.round(2.7f * ringDensity)), pieceColor);
 
             LayerDrawable pieceRing = new LayerDrawable(
-                    new Drawable[]{outerBaseRing, innerBaseRing});
-            int outerInset = Math.round(1f * ringDensity);
-            int innerInset = Math.round(4f * ringDensity);
-            pieceRing.setLayerInset(0, outerInset, outerInset, outerInset, outerInset);
-            pieceRing.setLayerInset(1, innerInset, innerInset, innerInset, innerInset);
+                    new Drawable[]{shadowRing, teamRing});
+            pieceRing.setLayerInset(0, 0, 0, 0, 0);
+            int teamInset = Math.round(3f * ringDensity);
+            pieceRing.setLayerInset(1, teamInset, teamInset, teamInset, teamInset);
 
             this.pieceStandIcon.setImageDrawable(pieceRing);
             this.pieceStandIcon.setBackground(null);
-            // Keep both circles exactly centered under the token tip; no vertical offset.
             this.pieceStandIcon.setTranslationY(0f);
             this.pieceStandIcon.setTranslationZ(0f);
 
-            // A single soft highlight travels around the permanent colored base ring.
-            // The base remains visible underneath; this is not a rotating loading-spinner.
+            // A white moving highlight travels over the fixed brown-and-colour base.
             final android.graphics.drawable.Drawable rotatingRing =
                     new android.graphics.drawable.Drawable() {
                 private final android.graphics.Paint glowPaint = new android.graphics.Paint(
@@ -453,39 +443,38 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void draw(android.graphics.Canvas canvas) {
                     android.graphics.Rect bounds = getBounds();
-                    float inset = Math.max(2f * ringDensity, bounds.width() * 0.12f);
+                    float inset = Math.max(2f * ringDensity, bounds.width() * 0.14f);
                     android.graphics.RectF oval = new android.graphics.RectF(
                             bounds.left + inset, bounds.top + inset,
                             bounds.right - inset, bounds.bottom - inset);
 
-                    // Faint, wider glow beneath the moving highlight.
                     glowPaint.setStyle(android.graphics.Paint.Style.STROKE);
-                    glowPaint.setStrokeWidth(Math.max(4f * ringDensity, bounds.width() * 0.12f));
+                    glowPaint.setStrokeWidth(Math.max(4f * ringDensity, bounds.width() * 0.13f));
                     glowPaint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-                    glowPaint.setColor(pieceColor);
-                    glowPaint.setAlpha(65);
-                    canvas.drawArc(oval, 0f, 82f, false, glowPaint);
+                    glowPaint.setColor(android.graphics.Color.WHITE);
+                    glowPaint.setAlpha(105);
+                    canvas.drawArc(oval, 0f, 76f, false, glowPaint);
 
-                    // Bright short segment with rounded ends; ImageView rotation moves it smoothly.
                     highlightPaint.setStyle(android.graphics.Paint.Style.STROKE);
-                    highlightPaint.setStrokeWidth(Math.max(2.8f * ringDensity, bounds.width() * 0.085f));
+                    highlightPaint.setStrokeWidth(Math.max(2.5f * ringDensity, bounds.width() * 0.085f));
                     highlightPaint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-                    highlightPaint.setColor(pieceColor);
+                    highlightPaint.setColor(android.graphics.Color.WHITE);
                     highlightPaint.setAlpha(255);
-                    canvas.drawArc(oval, 0f, 68f, false, highlightPaint);
+                    canvas.drawArc(oval, 0f, 54f, false, highlightPaint);
                 }
                 @Override public void setAlpha(int alpha) {
-                    glowPaint.setAlpha(alpha * 65 / 255);
+                    glowPaint.setAlpha(alpha * 105 / 255);
                     highlightPaint.setAlpha(alpha);
                 }
                 @Override public void setColorFilter(android.graphics.ColorFilter filter) {
                     glowPaint.setColorFilter(filter);
                     highlightPaint.setColorFilter(filter);
                 }
-                @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
+                @Override public int getOpacity() {
+                    return android.graphics.PixelFormat.TRANSLUCENT;
+                }
             };
             this.readyToPick.setImageDrawable(rotatingRing);
-            // Rotating colored arc is slightly larger and centered exactly on the permanent ring.
             ConstraintLayout.LayoutParams activeRingParams =
                     (ConstraintLayout.LayoutParams) this.readyToPick.getLayoutParams();
             int activeRingSize = Math.round(30f * ringDensity);
@@ -2758,9 +2747,8 @@ public class MainActivity extends AppCompatActivity {
         if (boardLayer == null || boardLayer.getWidth() <= 0 || boardLayer.getHeight() <= 0) return;
 
         float density = getResources().getDisplayMetrics().density;
-        int badgeSize = Math.round(25f * density);
-        // Match the original Ludo King Team Up markers:
-        // top-left Yellow B, top-right Blue A, bottom-left Green A, bottom-right Red B.
+        int badgeSize = Math.round(27f * density);
+        // Team-up badges sit at the four inner home corners, matching the reference board.
         int[][] badges = {
                 {36, 36, 0xFFFFD600, 'B'},
                 {64, 36, 0xFF20A9E0, 'A'},
@@ -2772,16 +2760,28 @@ public class MainActivity extends AppCompatActivity {
             TextView marker = new TextView(this);
             marker.setText(String.valueOf((char) badge[3]));
             marker.setTextColor(android.graphics.Color.WHITE);
-            marker.setTextSize(12f);
-            marker.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
+            marker.setTextSize(15f);
+            marker.setTypeface(android.graphics.Typeface.create("sans-serif-black",
+                    android.graphics.Typeface.BOLD));
             marker.setGravity(Gravity.CENTER);
+            marker.setShadowLayer(1.8f * density, 0f, 0f, 0xFF171717);
 
-            GradientDrawable circle = new GradientDrawable();
-            circle.setShape(GradientDrawable.OVAL);
-            circle.setColor(badge[2]);
-            circle.setStroke(Math.max(1, Math.round(1.5f * density)), 0xFFFFFFFF);
-            marker.setBackground(circle);
-            marker.setElevation(1f * density);
+            GradientDrawable outer = new GradientDrawable();
+            outer.setShape(GradientDrawable.OVAL);
+            outer.setColor(0xFFFFFFFF);
+            outer.setStroke(Math.max(1, Math.round(1.5f * density)), 0xFF202020);
+
+            GradientDrawable inner = new GradientDrawable();
+            inner.setShape(GradientDrawable.OVAL);
+            inner.setColor(badge[2]);
+            inner.setStroke(Math.max(1, Math.round(1.2f * density)), 0xFF202020);
+
+            LayerDrawable badgeFace = new LayerDrawable(new Drawable[]{outer, inner});
+            int inset = Math.round(4f * density);
+            badgeFace.setLayerInset(1, inset, inset, inset, inset);
+            marker.setBackground(badgeFace);
+            marker.setElevation(2f * density);
+            marker.setRotation(0f);
 
             RelativeLayout.LayoutParams params =
                     new RelativeLayout.LayoutParams(badgeSize, badgeSize);
