@@ -2781,7 +2781,8 @@ public class MainActivity extends AppCompatActivity {
             badgeFace.setLayerInset(1, inset, inset, inset, inset);
             marker.setBackground(badgeFace);
             marker.setElevation(2f * density);
-            marker.setRotation(0f);
+            // Rotate the letter with the circular badge, as in the reference artwork.
+            marker.setRotation(45f);
 
             RelativeLayout.LayoutParams params =
                     new RelativeLayout.LayoutParams(badgeSize, badgeSize);
