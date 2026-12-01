@@ -412,14 +412,13 @@ public class MainActivity extends AppCompatActivity {
             }
 
             // Bright Ludo King-style colored base ring, slightly smaller than before.
-            GradientDrawable pieceRing = new GradientDrawable();
-            pieceRing.setShape(GradientDrawable.OVAL);
-            pieceRing.setColor(android.graphics.Color.TRANSPARENT);
-            pieceRing.setStroke(Math.max(1, Math.round(3f * ringDensity)), ringColor);
+            GradientDrawable coloredBaseRing = new GradientDrawable();
+            coloredBaseRing.setShape(GradientDrawable.OVAL);
+            coloredBaseRing.setColor(android.graphics.Color.TRANSPARENT);
+            coloredBaseRing.setStroke(Math.max(1, Math.round(3f * ringDensity)), ringColor);
+            LayerDrawable pieceRing = new LayerDrawable(new Drawable[]{coloredBaseRing});
             int baseInset = Math.round(2f * ringDensity);
-            pieceRing.setSize(
-                    Math.max(1, this.pieceStandIcon.getLayoutParams().width - baseInset * 2),
-                    Math.max(1, this.pieceStandIcon.getLayoutParams().height - baseInset * 2));
+            pieceRing.setLayerInset(0, baseInset, baseInset, baseInset, baseInset);
 
             this.pieceStandIcon.setImageDrawable(pieceRing);
             this.pieceStandIcon.setBackground(null);
@@ -1097,8 +1096,7 @@ public class MainActivity extends AppCompatActivity {
                 addCurrentPlayerToCongratsList(colour,playername,currentWinnerPosition);
                 hideThisPlayerDiceBg(4);
                 break;
-        }
-        currentWinnerPosition++;
+        }        currentWinnerPosition++;
     }
 
     private void addCurrentPlayerToCongratsList(String color,String name,int currentWinnerPosition) {
@@ -2197,8 +2195,7 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onAnimationEnd(Animator animation) {
                         super.onAnimationEnd(animation);
-                        ingamermplayout.animate().setListener(null);
-                    }
+                        ingamermplayout.animate().setListener(null);                    }
                 }).start();
             }
         });
