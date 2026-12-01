@@ -424,7 +424,7 @@ public class MainActivity extends AppCompatActivity {
 
             LayerDrawable pieceRing = new LayerDrawable(
                     new Drawable[]{teamRing, shadowRing});
-            pieceRing.setLayerInset(0, 0, 0, 0);
+            pieceRing.setLayerInset(0, 0, 0, 0, 0);
             int shadowInset = Math.round(3f * ringDensity);
             pieceRing.setLayerInset(1, shadowInset, shadowInset, shadowInset, shadowInset);
 
