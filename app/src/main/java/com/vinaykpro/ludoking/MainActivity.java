@@ -442,7 +442,7 @@ public class MainActivity extends AppCompatActivity {
             this.pieceStandIcon.setTranslationY(0f);
             this.pieceStandIcon.setTranslationZ(0f);
 
-            // An open arc (not a complete circle) makes the rotating indicator visibly move.
+            // A nearly complete, thick colored halo (not a tiny loading-spinner arc).
             final android.graphics.drawable.Drawable rotatingRing =
                     new android.graphics.drawable.Drawable() {
                 private final android.graphics.Paint paint = new android.graphics.Paint(
@@ -450,15 +450,16 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void draw(android.graphics.Canvas canvas) {
                     android.graphics.Rect bounds = getBounds();
-                    float inset = Math.max(1.5f * ringDensity, bounds.width() * 0.075f);
+                    float inset = Math.max(2f * ringDensity, bounds.width() * 0.10f);
                     android.graphics.RectF oval = new android.graphics.RectF(
                             bounds.left + inset, bounds.top + inset,
                             bounds.right - inset, bounds.bottom - inset);
                     paint.setStyle(android.graphics.Paint.Style.STROKE);
-                    paint.setStrokeWidth(Math.max(2f * ringDensity, bounds.width() * 0.065f));
+                    paint.setStrokeWidth(Math.max(2.8f * ringDensity, bounds.width() * 0.085f));
                     paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
                     paint.setColor(pieceColor);
-                    canvas.drawArc(oval, 25f, 115f, false, paint);
+                    paint.setAlpha(235);
+                    canvas.drawArc(oval, 0f, 300f, false, paint);
                 }
                 @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
                 @Override public void setColorFilter(android.graphics.ColorFilter filter) {
@@ -2763,7 +2764,7 @@ public class MainActivity extends AppCompatActivity {
             circle.setColor(badge[2]);
             circle.setStroke(Math.max(1, Math.round(1.5f * density)), 0xFFFFFFFF);
             marker.setBackground(circle);
-            marker.setElevation(8f * density);
+            marker.setElevation(1f * density);
 
             RelativeLayout.LayoutParams params =
                     new RelativeLayout.LayoutParams(badgeSize, badgeSize);
