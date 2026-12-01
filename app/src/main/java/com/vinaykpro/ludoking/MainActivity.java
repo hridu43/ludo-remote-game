@@ -411,21 +411,30 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
 
-            // Permanent base ring: same piece hue, softened like the original Ludo King.
+            // Two concentric tinted rings give the pawn base the shaded, layered look.
             int permanentRingColor = android.graphics.Color.rgb(
                     Math.round(android.graphics.Color.red(pieceColor)
-                            + (255 - android.graphics.Color.red(pieceColor)) * 0.52f),
+                            + (255 - android.graphics.Color.red(pieceColor)) * 0.48f),
                     Math.round(android.graphics.Color.green(pieceColor)
-                            + (255 - android.graphics.Color.green(pieceColor)) * 0.52f),
+                            + (255 - android.graphics.Color.green(pieceColor)) * 0.48f),
                     Math.round(android.graphics.Color.blue(pieceColor)
-                            + (255 - android.graphics.Color.blue(pieceColor)) * 0.52f));
-            GradientDrawable coloredBaseRing = new GradientDrawable();
-            coloredBaseRing.setShape(GradientDrawable.OVAL);
-            coloredBaseRing.setColor(android.graphics.Color.TRANSPARENT);
-            coloredBaseRing.setStroke(Math.max(1, Math.round(2.2f * ringDensity)), permanentRingColor);
-            LayerDrawable pieceRing = new LayerDrawable(new Drawable[]{coloredBaseRing});
-            int baseInset = Math.round(1f * ringDensity);
-            pieceRing.setLayerInset(0, baseInset, baseInset, baseInset, baseInset);
+                            + (255 - android.graphics.Color.blue(pieceColor)) * 0.48f));
+            GradientDrawable outerBaseRing = new GradientDrawable();
+            outerBaseRing.setShape(GradientDrawable.OVAL);
+            outerBaseRing.setColor(android.graphics.Color.TRANSPARENT);
+            outerBaseRing.setStroke(Math.max(1, Math.round(2.2f * ringDensity)), permanentRingColor);
+
+            GradientDrawable innerBaseRing = new GradientDrawable();
+            innerBaseRing.setShape(GradientDrawable.OVAL);
+            innerBaseRing.setColor(android.graphics.Color.TRANSPARENT);
+            innerBaseRing.setStroke(Math.max(1, Math.round(1.5f * ringDensity)), pieceColor);
+
+            LayerDrawable pieceRing = new LayerDrawable(
+                    new Drawable[]{outerBaseRing, innerBaseRing});
+            int outerInset = Math.round(1f * ringDensity);
+            int innerInset = Math.round(4f * ringDensity);
+            pieceRing.setLayerInset(0, outerInset, outerInset, outerInset, outerInset);
+            pieceRing.setLayerInset(1, innerInset, innerInset, innerInset, innerInset);
 
             this.pieceStandIcon.setImageDrawable(pieceRing);
             this.pieceStandIcon.setBackground(null);
@@ -2731,7 +2740,7 @@ public class MainActivity extends AppCompatActivity {
         if (boardLayer == null || boardLayer.getWidth() <= 0 || boardLayer.getHeight() <= 0) return;
 
         float density = getResources().getDisplayMetrics().density;
-        int badgeSize = Math.round(23f * density);
+        int badgeSize = Math.round(25f * density);
         // Match the original Ludo King Team Up markers:
         // top-left Yellow B, top-right Blue A, bottom-left Green A, bottom-right Red B.
         int[][] badges = {
@@ -2745,7 +2754,7 @@ public class MainActivity extends AppCompatActivity {
             TextView marker = new TextView(this);
             marker.setText(String.valueOf((char) badge[3]));
             marker.setTextColor(android.graphics.Color.WHITE);
-            marker.setTextSize(11f);
+            marker.setTextSize(12f);
             marker.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
             marker.setGravity(Gravity.CENTER);
 
