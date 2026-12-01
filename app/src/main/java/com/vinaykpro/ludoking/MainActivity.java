@@ -396,45 +396,40 @@ public class MainActivity extends AppCompatActivity {
             this.pieceStandIcon.setVisibility(View.VISIBLE);
             float ringDensity = MainActivity.this.getResources().getDisplayMetrics().density;
             int ringColor;
-            int ringShadowColor;
             switch (this.colour) {
                 case "red":
-                    ringColor = 0xFFE51C2A;
-                    ringShadowColor = 0xFF650811;
+                    ringColor = 0xFFFF9299;
                     break;
                 case "green":
-                    ringColor = 0xFF08A64A;
-                    ringShadowColor = 0xFF034D25;
+                    ringColor = 0xFF83DDAA;
                     break;
                 case "blue":
-                    ringColor = 0xFF20A9E0;
-                    ringShadowColor = 0xFF064B70;
+                    ringColor = 0xFF8ADCF5;
                     break;
                 default:
-                    ringColor = 0xFFFFD600;
-                    ringShadowColor = 0xFF705B00;
+                    ringColor = 0xFFFFE987;
                     break;
             }
 
-            GradientDrawable outerPieceRing = new GradientDrawable();
-            outerPieceRing.setShape(GradientDrawable.OVAL);
-            outerPieceRing.setColor(android.graphics.Color.TRANSPARENT);
-            outerPieceRing.setStroke(Math.round(4f * ringDensity), ringShadowColor);
-
-            GradientDrawable innerPieceRing = new GradientDrawable();
-            innerPieceRing.setShape(GradientDrawable.OVAL);
-            innerPieceRing.setColor(android.graphics.Color.TRANSPARENT);
-            innerPieceRing.setStroke(Math.round(3f * ringDensity), ringColor);
-
-            LayerDrawable pieceRing = new LayerDrawable(
-                    new Drawable[]{outerPieceRing, innerPieceRing});
-            int ringInset = Math.round(2f * ringDensity);
-            pieceRing.setLayerInset(1, ringInset, ringInset, ringInset, ringInset);
+            // A single soft-colored outline: no dark/black outer border.
+            GradientDrawable pieceRing = new GradientDrawable();
+            pieceRing.setShape(GradientDrawable.OVAL);
+            pieceRing.setColor(android.graphics.Color.TRANSPARENT);
+            pieceRing.setStroke(Math.max(1, Math.round(2.2f * ringDensity)), ringColor);
 
             this.pieceStandIcon.setImageDrawable(pieceRing);
             this.pieceStandIcon.setBackground(null);
             this.pieceStandIcon.setTranslationY(4f * ringDensity);
             this.pieceStandIcon.setTranslationZ(0f);
+
+            // Use the same soft outline for the rotating active-piece ring.
+            GradientDrawable rotatingRing = new GradientDrawable();
+            rotatingRing.setShape(GradientDrawable.OVAL);
+            rotatingRing.setColor(android.graphics.Color.TRANSPARENT);
+            rotatingRing.setStroke(Math.max(1, Math.round(2.2f * ringDensity)), ringColor);
+            this.readyToPick.setImageDrawable(rotatingRing);
+            this.readyToPick.setTranslationZ(-1f * ringDensity);
+            this.pieceIcon.setTranslationZ(1f * ringDensity);
             this.startPosition = startPosition;
             this.defX = defX;
             this.defY = defY;
@@ -1097,8 +1092,7 @@ public class MainActivity extends AppCompatActivity {
                 wlistwinorlose2.setImageDrawable(ResourcesCompat.getDrawable(getResources(),R.drawable.winner1,null));
                 break;
             case 3:
-                wlistcrown3.setVisibility(View.VISIBLE);
-                wlistcrown4.setVisibility(View.INVISIBLE);
+                wlistcrown3.setVisibility(View.VISIBLE);                wlistcrown4.setVisibility(View.INVISIBLE);
                 wlistpiece3.setImageDrawable(getPieceDrawableByColor(color));
                 wlistname3.setText(name);
                 wlistwinorlose3.setImageDrawable(ResourcesCompat.getDrawable(getResources(),R.drawable.winner1,null));
@@ -2197,8 +2191,7 @@ public class MainActivity extends AppCompatActivity {
                         super.onAnimationEnd(animation);
                         quitgamelayout.animate().setListener(null);
                     }
-                }).start();
-            }
+                }).start();            }
         });
 
         // exit layout views
