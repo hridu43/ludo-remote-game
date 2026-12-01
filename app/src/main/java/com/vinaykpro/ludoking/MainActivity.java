@@ -412,8 +412,13 @@ public class MainActivity extends AppCompatActivity {
             }
 
             // Permanent base ring: same piece hue, softened like the original Ludo King.
-            int permanentRingColor = android.graphics.ColorUtils.blendARGB(
-                    pieceColor, android.graphics.Color.WHITE, 0.52f);
+            int permanentRingColor = android.graphics.Color.rgb(
+                    Math.round(android.graphics.Color.red(pieceColor)
+                            + (255 - android.graphics.Color.red(pieceColor)) * 0.52f),
+                    Math.round(android.graphics.Color.green(pieceColor)
+                            + (255 - android.graphics.Color.green(pieceColor)) * 0.52f),
+                    Math.round(android.graphics.Color.blue(pieceColor)
+                            + (255 - android.graphics.Color.blue(pieceColor)) * 0.52f));
             GradientDrawable coloredBaseRing = new GradientDrawable();
             coloredBaseRing.setShape(GradientDrawable.OVAL);
             coloredBaseRing.setColor(android.graphics.Color.TRANSPARENT);
