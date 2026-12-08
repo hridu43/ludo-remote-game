@@ -2740,10 +2740,10 @@ public class MainActivity extends AppCompatActivity {
         // Fixed normalized positions from the user's marked reference image.
         // Order: top-left yellow B, top-right blue A, bottom-left green A, bottom-right red B.
         int[][] badges = {
-                {286, 243, 0xFFFFD600, 'B'},
-                {729, 243, 0xFF20A9E0, 'A'},
-                {283, 759, 0xFF08A64A, 'A'},
-                {729, 759, 0xFFE51C2A, 'B'}
+                {286, 233, 0xFFFFD600, 'B'},
+                {729, 233, 0xFF20A9E0, 'A'},
+                {283, 730, 0xFF08A64A, 'A'},
+                {729, 730, 0xFFE51C2A, 'B'}
         };
 
         for (int[] badge : badges) {
