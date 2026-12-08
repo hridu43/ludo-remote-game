@@ -25,3 +25,5 @@ jobs:
           name: ludo-king-clone-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+# Rebuild after pawn-ring and team-badge placement updates.
