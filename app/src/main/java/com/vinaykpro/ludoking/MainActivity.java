@@ -411,22 +411,11 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
 
-            // Reference base: team-colour outer ring, dark brown inner rim.
-            GradientDrawable teamRing = new GradientDrawable();
-            teamRing.setShape(GradientDrawable.OVAL);
-            teamRing.setColor(android.graphics.Color.TRANSPARENT);
-            teamRing.setStroke(Math.max(1, Math.round(3f * ringDensity)), pieceColor);
-
-            GradientDrawable shadowRing = new GradientDrawable();
-            shadowRing.setShape(GradientDrawable.OVAL);
-            shadowRing.setColor(android.graphics.Color.TRANSPARENT);
-            shadowRing.setStroke(Math.max(1, Math.round(2.4f * ringDensity)), 0xFF593522);
-
-            LayerDrawable pieceRing = new LayerDrawable(
-                    new Drawable[]{teamRing, shadowRing});
-            pieceRing.setLayerInset(0, 0, 0, 0, 0);
-            int shadowInset = Math.round(3f * ringDensity);
-            pieceRing.setLayerInset(1, shadowInset, shadowInset, shadowInset, shadowInset);
+            // Keep only the inner dark-brown circle shown in the user's close-up.
+            GradientDrawable pieceRing = new GradientDrawable();
+            pieceRing.setShape(GradientDrawable.OVAL);
+            pieceRing.setColor(android.graphics.Color.TRANSPARENT);
+            pieceRing.setStroke(Math.max(1, Math.round(3.2f * ringDensity)), 0xFF593522);
 
             this.pieceStandIcon.setImageDrawable(pieceRing);
             this.pieceStandIcon.setBackground(null);
@@ -2748,12 +2737,13 @@ public class MainActivity extends AppCompatActivity {
 
         float density = getResources().getDisplayMetrics().density;
         int badgeSize = Math.round(27f * density);
-        // Team-up badges sit at the four inner home corners, matching the reference board.
+        // Fixed normalized positions from the user's marked reference image.
+        // Order: top-left yellow B, top-right blue A, bottom-left green A, bottom-right red B.
         int[][] badges = {
-                {36, 36, 0xFFFFD600, 'B'},
-                {64, 36, 0xFF20A9E0, 'A'},
-                {36, 64, 0xFF08A64A, 'A'},
-                {64, 64, 0xFFE51C2A, 'B'}
+                {286, 243, 0xFFFFD600, 'B'},
+                {729, 243, 0xFF20A9E0, 'A'},
+                {283, 759, 0xFF08A64A, 'A'},
+                {729, 759, 0xFFE51C2A, 'B'}
         };
 
         for (int[] badge : badges) {
@@ -2786,8 +2776,8 @@ public class MainActivity extends AppCompatActivity {
 
             RelativeLayout.LayoutParams params =
                     new RelativeLayout.LayoutParams(badgeSize, badgeSize);
-            params.leftMargin = Math.round(boardLayer.getWidth() * badge[0] / 100f - badgeSize / 2f);
-            params.topMargin = Math.round(boardLayer.getHeight() * badge[1] / 100f - badgeSize / 2f);
+            params.leftMargin = Math.round(boardLayer.getWidth() * badge[0] / 1000f - badgeSize / 2f);
+            params.topMargin = Math.round(boardLayer.getHeight() * badge[1] / 1000f - badgeSize / 2f);
             boardLayer.addView(marker, params);
         }
     }
