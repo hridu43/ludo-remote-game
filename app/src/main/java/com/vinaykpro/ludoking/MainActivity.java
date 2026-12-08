@@ -2737,14 +2737,17 @@ public class MainActivity extends AppCompatActivity {
 
         float density = getResources().getDisplayMetrics().density;
         int badgeSize = Math.round(27f * density);
-        // Fixed normalized positions from the user's marked reference image.
+        // Place badges at the four inner corners of the home quadrants,
+        // measured against the actual square board image (not the padded parent).
         // Order: top-left yellow B, top-right blue A, bottom-left green A, bottom-right red B.
         int[][] badges = {
-                {286, 233, 0xFFFFD600, 'B'},
-                {729, 233, 0xFF20A9E0, 'A'},
-                {283, 730, 0xFF08A64A, 'A'},
-                {729, 730, 0xFFE51C2A, 'B'}
+                {375, 375, 0xFFFFD600, 'B'},
+                {625, 375, 0xFF20A9E0, 'A'},
+                {375, 625, 0xFF08A64A, 'A'},
+                {625, 625, 0xFFE51C2A, 'B'}
         };
+        ImageView boardImage = findViewById(R.id.imageView);
+        if (boardImage == null || boardImage.getWidth() <= 0 || boardImage.getHeight() <= 0) return;
 
         for (int[] badge : badges) {
             TextView marker = new TextView(this);
@@ -2776,8 +2779,10 @@ public class MainActivity extends AppCompatActivity {
 
             RelativeLayout.LayoutParams params =
                     new RelativeLayout.LayoutParams(badgeSize, badgeSize);
-            params.leftMargin = Math.round(boardLayer.getWidth() * badge[0] / 1000f - badgeSize / 2f);
-            params.topMargin = Math.round(boardLayer.getHeight() * badge[1] / 1000f - badgeSize / 2f);
+            params.leftMargin = boardImage.getLeft()
+                    + Math.round(boardImage.getWidth() * badge[0] / 1000f - badgeSize / 2f);
+            params.topMargin = boardImage.getTop()
+                    + Math.round(boardImage.getHeight() * badge[1] / 1000f - badgeSize / 2f);
             boardLayer.addView(marker, params);
         }
     }
